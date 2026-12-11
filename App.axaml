@@ -1,0 +1,213 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Calendrier_Ilhan.App"
+             RequestedThemeVariant="Light">
+
+    <Application.Resources>
+        <!-- Palette de l'édition « 24 FACES B » -->
+        <SolidColorBrush x:Key="Creme" Color="#F3F0E6" />
+        <SolidColorBrush x:Key="CremeFonce" Color="#E9E5D8" />
+        <SolidColorBrush x:Key="VertFonce" Color="#1B3D33" />
+        <SolidColorBrush x:Key="Orange" Color="#E55B35" />
+        <SolidColorBrush x:Key="Lilas" Color="#C9BCE5" />
+        <SolidColorBrush x:Key="Jaune" Color="#E5C46B" />
+        <SolidColorBrush x:Key="VertSauge" Color="#D6D9C8" />
+        <SolidColorBrush x:Key="RoseSaumon" Color="#E8B4A0" />
+        <SolidColorBrush x:Key="GrisTexte" Color="#5F6F67" />
+        <SolidColorBrush x:Key="GrisClair" Color="#8A968F" />
+        <SolidColorBrush x:Key="LigneDouce" Color="#291B3D33" />
+        <SolidColorBrush x:Key="OmbreDouce" Color="#161B3D33" />
+
+        <!-- Inter est embarqué via WithInterFont() ; les polices serif sont
+             résolues par le système avec plusieurs replis Linux/Windows. -->
+        <FontFamily x:Key="PoliceSerif">Georgia, DejaVu Serif, Liberation Serif, Times New Roman</FontFamily>
+        <FontFamily x:Key="PoliceSans">Inter, DejaVu Sans, Liberation Sans</FontFamily>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+
+        <Style Selector="Window">
+            <Setter Property="Background" Value="{StaticResource Creme}" />
+            <Setter Property="Foreground" Value="{StaticResource VertFonce}" />
+            <Setter Property="FontFamily" Value="{StaticResource PoliceSans}" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+
+        <Style Selector="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource PoliceSans}" />
+            <Setter Property="TextWrapping" Value="NoWrap" />
+        </Style>
+
+        <!-- ================= Typographie ================= -->
+
+        <Style Selector="TextBlock.serif">
+            <Setter Property="FontFamily" Value="{StaticResource PoliceSerif}" />
+        </Style>
+
+        <Style Selector="TextBlock.surtitre">
+            <Setter Property="FontSize" Value="10.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="LetterSpacing" Value="1.8" />
+            <Setter Property="Foreground" Value="{StaticResource GrisTexte}" />
+        </Style>
+
+        <Style Selector="TextBlock.micro">
+            <Setter Property="FontSize" Value="9.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="LetterSpacing" Value="1.2" />
+        </Style>
+
+        <Style Selector="TextBlock.corps">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="LineHeight" Value="23" />
+            <Setter Property="Foreground" Value="{StaticResource GrisTexte}" />
+        </Style>
+
+        <Style Selector="TextBlock.gris">
+            <Setter Property="Foreground" Value="{StaticResource GrisTexte}" />
+        </Style>
+
+        <Style Selector="TextBlock.creme">
+            <Setter Property="Foreground" Value="{StaticResource Creme}" />
+        </Style>
+
+        <!-- ================= Boutons pilule ================= -->
+
+        <Style Selector="Button.pilule">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="Fond"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalContentAlignment="Center"
+                                          VerticalContentAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="24" />
+            <Setter Property="Padding" Value="24,13" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FontFamily" Value="{StaticResource PoliceSans}" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource Creme}" />
+        </Style>
+
+        <Style Selector="Button.pilule:pointerover /template/ Border#Fond">
+            <Setter Property="Opacity" Value="0.88" />
+        </Style>
+
+        <Style Selector="Button.pilule:disabled">
+            <Setter Property="Opacity" Value="0.45" />
+            <Setter Property="Cursor" Value="Arrow" />
+        </Style>
+
+        <Style Selector="Button.pilule:pressed /template/ Border#Fond">
+            <Setter Property="Opacity" Value="0.72" />
+        </Style>
+
+        <Style Selector="Button.bouton-orange">
+            <Setter Property="Background" Value="{StaticResource Orange}" />
+            <Setter Property="Foreground" Value="{StaticResource Creme}" />
+        </Style>
+
+        <Style Selector="Button.bouton-vert">
+            <Setter Property="Background" Value="{StaticResource VertFonce}" />
+            <Setter Property="Foreground" Value="{StaticResource Creme}" />
+        </Style>
+
+        <Style Selector="Button.bouton-contour">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="{StaticResource VertFonce}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{StaticResource VertFonce}" />
+            <Setter Property="Padding" Value="18,9" />
+        </Style>
+
+        <Style Selector="Button.lien">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalContentAlignment="Left"
+                                          VerticalContentAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource VertFonce}" />
+        </Style>
+
+        <Style Selector="Button.lien:pointerover /template/ Border">
+            <Setter Property="Opacity" Value="0.65" />
+        </Style>
+
+        <!-- ================= Cartes du calendrier ================= -->
+
+        <Style Selector="Button.carte">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="Fond"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="8"
+                            Padding="{TemplateBinding Padding}"
+                            ClipToBounds="True"
+                            BoxShadow="0 3 10 0 #121B3D33">
+                        <Panel>
+                            <ContentPresenter Content="{TemplateBinding Content}"
+                                              HorizontalContentAlignment="Stretch"
+                                              VerticalContentAlignment="Stretch" />
+                            <Border Name="Survol"
+                                    Background="Transparent"
+                                    CornerRadius="8"
+                                    IsHitTestVisible="False" />
+                        </Panel>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="15,14" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.16" />
+                </Transitions>
+            </Setter>
+        </Style>
+
+        <Style Selector="Button.carte:pointerover">
+            <Setter Property="RenderTransform" Value="scale(1.025)" />
+        </Style>
+
+        <Style Selector="Button.carte:disabled">
+            <Setter Property="Cursor" Value="Arrow" />
+        </Style>
+
+        <Style Selector="Button.carte:pointerover /template/ Border#Survol">
+            <Setter Property="Background" Value="#12FFFFFF" />
+        </Style>
+
+        <!-- ================= Ligne de pied de page ================= -->
+
+        <Style Selector="Border.filet">
+            <Setter Property="Height" Value="1" />
+            <Setter Property="Background" Value="{StaticResource LigneDouce}" />
+        </Style>
+    </Application.Styles>
+</Application>
